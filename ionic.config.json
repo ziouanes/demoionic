@@ -1,0 +1,7 @@
+{
+  "name": "demoionic-tmp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,199 @@
+<ion-header>
+  <ion-toolbar class="app-toolbar">
+    <!-- Back arrow: goes back to Home -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>UI Components</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding app-bg">
+
+  <!-- 1. Buttons -->
+  <h2>Buttons</h2>
+  <ion-button>Default</ion-button>
+  <ion-button color="success">Success</ion-button>
+  <ion-button color="danger" fill="outline">Outline</ion-button>
+  <ion-button fill="clear">Clear</ion-button>
+  <ion-button expand="block" color="tertiary">
+    <ion-icon slot="start" name="star"></ion-icon>
+    Block button with icon
+  </ion-button>
+
+  <!-- 2. Icons -->
+  <h2>Icons</h2>
+  <ion-icon name="heart" color="danger" size="large"></ion-icon>
+  <ion-icon name="star" color="warning" size="large"></ion-icon>
+  <ion-icon name="person" color="primary" size="large"></ion-icon>
+  <ion-icon name="settings" color="medium" size="large"></ion-icon>
+
+  <!-- 3. Card -->
+  <h2>Card</h2>
+  <ion-card class="app-card">
+    <ion-card-header>
+      <ion-card-subtitle>Subtitle</ion-card-subtitle>
+      <ion-card-title>Card title</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      A card groups content together in a box.
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 4. Form components -->
+  <h2>Form</h2>
+  <ion-list>
+    <ion-item>
+      <ion-input label="Name" placeholder="Type your name" [(ngModel)]="name"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-textarea label="Message" placeholder="Write a message" [(ngModel)]="message"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-toggle [(ngModel)]="notifications">Notifications</ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-checkbox [(ngModel)]="accepted">I accept the rules</ion-checkbox>
+    </ion-item>
+    <ion-item>
+      <ion-select label="Fruit" [(ngModel)]="fruit">
+        <ion-select-option value="apple">Apple</ion-select-option>
+        <ion-select-option value="banana">Banana</ion-select-option>
+        <ion-select-option value="orange">Orange</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-range label="Volume" [(ngModel)]="volume" min="0" max="100"></ion-range>
+    </ion-item>
+  </ion-list>
+
+  <!-- Radio buttons: only one can be chosen -->
+  <ion-list>
+    <ion-list-header>Favorite color</ion-list-header>
+    <ion-radio-group [(ngModel)]="color">
+      <ion-item><ion-radio value="blue">Blue</ion-radio></ion-item>
+      <ion-item><ion-radio value="red">Red</ion-radio></ion-item>
+      <ion-item><ion-radio value="green">Green</ion-radio></ion-item>
+    </ion-radio-group>
+  </ion-list>
+
+  <!-- Shows the values you chose above -->
+  <ion-card class="app-card">
+    <ion-card-content>
+      Name: {{ name }} | Fruit: {{ fruit }} | Color: {{ color }} | Volume: {{ volume }}
+      | Notifications: {{ notifications }} | Accepted: {{ accepted }}
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 5. Searchbar -->
+  <h2>Searchbar</h2>
+  <ion-searchbar placeholder="Search..." [(ngModel)]="search"></ion-searchbar>
+  <p>You are searching: {{ search }}</p>
+
+  <!-- 6. Segment (tabs inside a page) -->
+  <h2>Segment</h2>
+  <ion-segment [(ngModel)]="segment">
+    <ion-segment-button value="first"><ion-label>First</ion-label></ion-segment-button>
+    <ion-segment-button value="second"><ion-label>Second</ion-label></ion-segment-button>
+  </ion-segment>
+  @if (segment === 'first') {
+    <p>Content of the FIRST segment.</p>
+  } @else {
+    <p>Content of the SECOND segment.</p>
+  }
+
+  <!-- 7. List with avatar, badge and note -->
+  <h2>List</h2>
+  <ion-list>
+    <ion-item>
+      <ion-avatar slot="start">
+        <img alt="avatar" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      </ion-avatar>
+      <ion-label>Ali</ion-label>
+      <ion-badge slot="end" color="danger">3</ion-badge>
+    </ion-item>
+    <ion-item>
+      <ion-icon slot="start" name="person"></ion-icon>
+      <ion-label>Sara</ion-label>
+      <ion-note slot="end">online</ion-note>
+    </ion-item>
+  </ion-list>
+
+  <!-- 8. Chips -->
+  <h2>Chips</h2>
+  <ion-chip>Angular</ion-chip>
+  <ion-chip color="primary">Ionic</ion-chip>
+  <ion-chip color="success">
+    <ion-icon name="heart"></ion-icon>
+    <ion-label>Like</ion-label>
+  </ion-chip>
+
+  <!-- 9. Loading indicators -->
+  <h2>Progress & Spinner</h2>
+  <ion-progress-bar [value]="volume / 100"></ion-progress-bar>
+  <br />
+  <ion-progress-bar type="indeterminate"></ion-progress-bar>
+  <br />
+  <ion-spinner name="crescent"></ion-spinner>
+  <ion-spinner name="dots"></ion-spinner>
+
+  <!-- 10. Accordion (click to open/close) -->
+  <h2>Accordion</h2>
+  <ion-accordion-group>
+    <ion-accordion value="a">
+      <ion-item slot="header"><ion-label>What is Ionic?</ion-label></ion-item>
+      <div class="ion-padding" slot="content">A toolkit to build mobile apps with web code.</div>
+    </ion-accordion>
+    <ion-accordion value="b">
+      <ion-item slot="header"><ion-label>What is Angular?</ion-label></ion-item>
+      <div class="ion-padding" slot="content">A framework to build web applications.</div>
+    </ion-accordion>
+  </ion-accordion-group>
+
+  <!-- 11. Grid (rows and columns) -->
+  <h2>Grid</h2>
+  <ion-grid>
+    <ion-row>
+      <ion-col class="box">Col 1</ion-col>
+      <ion-col class="box">Col 2</ion-col>
+      <ion-col class="box">Col 3</ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- 12. Text with color -->
+  <h2>Text</h2>
+  <ion-text color="danger"><p>This text is red (danger).</p></ion-text>
+  <ion-text color="success"><p>This text is green (success).</p></ion-text>
+
+  <!-- 13. Date picker -->
+  <h2>Date</h2>
+  <ion-datetime presentation="date"></ion-datetime>
+
+  <!-- 14. Toast and Alert (small popups) -->
+  <h2>Toast & Alert</h2>
+  <ion-button (click)="toastOpen = true">Show toast</ion-button>
+  <ion-button color="warning" (click)="alertOpen = true">Show alert</ion-button>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    message="Hello! This is a toast."
+    [duration]="2000"
+    (didDismiss)="toastOpen = false"
+  ></ion-toast>
+
+  <ion-alert
+    [isOpen]="alertOpen"
+    header="Alert"
+    message="This is an Ionic alert."
+    [buttons]="['OK']"
+    (didDismiss)="alertOpen = false"
+  ></ion-alert>
+
+  <!-- 15. Floating action button (bottom-right corner) -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="toastOpen = true">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

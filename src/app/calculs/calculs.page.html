@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-title>Calculs</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-bg">
+  <div id="container">
+    <app-header></app-header>
+
+    <!-- Calculator card -->
+    <ion-card class="app-card calc">
+      <ion-card-content>
+        <!-- The two numbers -->
+        <ion-input
+          type="number"
+          label="Number 1"
+          labelPlacement="floating"
+          fill="outline"
+          [(ngModel)]="op1"
+        ></ion-input>
+        <ion-input
+          type="number"
+          label="Number 2"
+          labelPlacement="floating"
+          fill="outline"
+          [(ngModel)]="op2"
+        ></ion-input>
+
+        <!-- The 4 operation buttons -->
+        <div class="ops">
+          <ion-button (click)="add()">+</ion-button>
+          <ion-button (click)="sub()">-</ion-button>
+          <ion-button (click)="mul()">×</ion-button>
+          <ion-button (click)="div()">÷</ion-button>
+        </div>
+
+        <!-- The result -->
+        <div class="result">
+          <span>Result</span>
+          <ion-label id="text">{{ rslt }}</ion-label>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Goes back to the Home page -->
+    <ion-button fill="clear" color="medium" (click)="goToHome()">
+      <ion-icon slot="start" name="home"></ion-icon>
+      Go to Home
+    </ion-button>
+  </div>
+</ion-content>

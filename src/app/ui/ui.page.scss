@@ -1,0 +1,37 @@
+/* Colored boxes for the grid demo */
+.box {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: white;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 4px;
+}
+
+/* Section titles: small colored label with a bar on the left */
+h2 {
+  margin: 32px 0 12px;
+  padding-left: 10px;
+  border-left: 4px solid var(--ion-color-primary);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ion-color-primary);
+}
+
+/* Rounded lists */
+ion-list {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Bigger icons with some space */
+ion-icon[size='large'] {
+  margin-right: 12px;
+}
+
+/* Rounded date picker */
+ion-datetime {
+  border-radius: 16px;
+}

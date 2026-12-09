@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-title>Home</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-bg">
+  <div id="container">
+    <!-- Welcome card -->
+    <ion-card class="app-card hero">
+      <ion-card-content>
+        <!-- Round app icon -->
+        <div class="logo">
+          <ion-icon name="sparkles"></ion-icon>
+        </div>
+
+        <app-header></app-header>
+        <p class="tagline">Choose a page to start</p>
+
+        <!-- Navigation buttons -->
+        <ion-button expand="block" size="large" (click)="goToCalculs()">
+          <ion-icon slot="start" name="calculator"></ion-icon>
+          Go to Calculs!!!
+        </ion-button>
+        <ion-button expand="block" size="large" fill="outline" (click)="goToUi()">
+          <ion-icon slot="start" name="grid"></ion-icon>
+          Go to UI
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
