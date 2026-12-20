@@ -1,37 +1,13 @@
-/* Center the card on the screen */
+/* Center the content on the screen */
 #container {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
   min-height: 100%;
-  padding: 16px;
+  max-width: 320px;
+  margin: 0 auto;
 }
 
-.hero {
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-}
-
-/* Round gradient circle with the icon inside */
-.logo {
-  width: 80px;
-  height: 80px;
-  margin: 8px auto 16px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #6366f1, #a855f7);
-  font-size: 40px;
-  color: white;
-}
-
-.tagline {
-  margin: 12px 0 24px;
-  color: var(--ion-color-medium);
-}
-
-ion-button {
-  margin-top: 12px;
+app-header {
+  margin-bottom: 24px;
 }

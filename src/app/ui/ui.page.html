@@ -40,6 +40,26 @@
     </ion-card-content>
   </ion-card>
 
+  <!-- Picture from src/assets (the path starts with "assets/") -->
+  <h2>Picture</h2>
+  <ion-card class="app-card media-card">
+    <img src="assets/logo.png" alt="Logo" class="picture" />
+    <ion-card-header>
+      <ion-card-title>My picture</ion-card-title>
+      <ion-card-subtitle>src/assets/logo.png</ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- Video from src/assets: "controls" shows the play/pause bar -->
+  <h2>Video</h2>
+  <ion-card class="app-card media-card">
+    <video src="assets/test.mp4" controls playsinline class="video"></video>
+    <ion-card-header>
+      <ion-card-title>My video</ion-card-title>
+      <ion-card-subtitle>src/assets/test.mp4</ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+
   <!-- 4. Form components -->
   <h2>Form</h2>
   <ion-list>

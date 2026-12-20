@@ -35,3 +35,22 @@ ion-icon[size='large'] {
 ion-datetime {
   border-radius: 16px;
 }
+
+/* Picture and video cards */
+.media-card {
+  max-width: 420px;
+}
+
+/* Logo: white background so it looks good in dark mode too */
+.picture {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+}
+
+/* Video fills the card width */
+.video {
+  display: block;
+  width: 100%;
+  background: #000000;
+}
